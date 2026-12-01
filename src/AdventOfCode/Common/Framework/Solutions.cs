@@ -48,6 +48,11 @@ public partial class Solutions
 
         await DownloadDescription(day);
         var answers = await ParseAnswers(day);
+        if (answers.Part1 is null || answers.Part2 is null)
+        {
+            await DownloadDescription(day, refresh: true);
+            answers = await ParseAnswers(day);
+        }
 
         Console.WriteLine($"Verifying {day.Year}-{day.Number:00}");
 
@@ -84,18 +89,18 @@ public partial class Solutions
         await File.WriteAllTextAsync(path, input);
     }
 
-    private async Task DownloadDescription(Day day)
+    private async Task DownloadDescription(Day day, bool refresh = false)
     {
         var htmlPath = GetDescriptionPath(day, DescriptionFormat.Html);
         var markdownPath = GetDescriptionPath(day, DescriptionFormat.Markdown);
 
-        if (File.Exists(htmlPath) && File.Exists(markdownPath))
+        if (File.Exists(htmlPath) && File.Exists(markdownPath) && !refresh)
         {
             Console.WriteLine("Description html and markdown already exists");
             return;
         }
 
-        if (!File.Exists(htmlPath))
+        if (refresh || !File.Exists(htmlPath))
         {
             var htmlDescription = await _aocClient.Value.DownloadDescriptionAsync(day);
 
@@ -103,7 +108,7 @@ public partial class Solutions
             await File.WriteAllTextAsync(htmlPath, htmlDescription);
         }
 
-        if (!File.Exists(markdownPath))
+        if (refresh || !File.Exists(markdownPath))
         {
             var htmlDescription = await File.ReadAllTextAsync(htmlPath);
 
