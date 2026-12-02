@@ -4,19 +4,20 @@ public static class MathExtensions
 {
     extension(Math)
     {
+        public static long Wrap(long value, int max)
+            => Wrap(value, 1..(max + 1));
+
         public static long Wrap(long value, Range range)
         {
             var min = range.Start.Value;
             var max = range.End.Value;
             var rangeSize = max - min;
 
-            var wrappedValue = value - min;
-            while (wrappedValue < 0)
+            var wrappedValue = (value - min) % rangeSize;
+            if (wrappedValue < 0)
             {
                 wrappedValue += rangeSize;
             }
-
-            wrappedValue %= rangeSize;
 
             return wrappedValue + min;
         }
