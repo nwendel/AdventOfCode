@@ -20,7 +20,7 @@ public class Solver_2026_02 : Solver<int[]>
 
         foreach (var target in input)
         {
-            var distance = Math.Wrap(target - current, 1..(_colors.Length + 1));
+            var distance = Math.Wrap(target - current, _colors.Length);
             result += distance;
             current = target;
         }
