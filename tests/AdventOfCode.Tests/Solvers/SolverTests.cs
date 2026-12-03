@@ -2,9 +2,9 @@ using System.Text.RegularExpressions;
 using AdventOfCode.Common.Framework;
 using AdventOfCode.Common.Parsing;
 
-namespace AdventOfCode.Tests.Examples;
+namespace AdventOfCode.Tests.Solvers;
 
-public partial class ExampleTests
+public partial class SolverTests
 {
     private static readonly Dictionary<string, Example> _examples = ReadExamples()
         .ToDictionary(x => x.Name);
