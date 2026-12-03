@@ -9,8 +9,11 @@ public partial class ExampleTests
     private static readonly Dictionary<string, Example> _examples = ReadExamples()
         .ToDictionary(x => x.Name);
 
-    public static TheoryData<string> ExampleNames
-        => [with(_examples.Keys)];
+    public static IEnumerable<TheoryDataRow<string>> ExampleNames
+        => _examples.Values
+            .Select(example => new TheoryDataRow<string>(example.Name)
+            .WithTestDisplayName(example.Name)
+            .WithTrait("Day", $"{example.Day.Year}-{example.Day.Number:00}"));
 
     [Theory]
     [MemberData(nameof(ExampleNames))]
