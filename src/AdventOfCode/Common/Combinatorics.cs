@@ -84,6 +84,17 @@ public static class Combinatorics
         }
     }
 
+    public static IEnumerable<(T First, T Second)> Pairs<T>(T[] values)
+    {
+        for (var first = 0; first < values.Length; first++)
+        {
+            for (var second = first + 1; second < values.Length; second++)
+            {
+                yield return (values[first], values[second]);
+            }
+        }
+    }
+
     public static IEnumerable<T[]> MultiCombinations<T>(T[] values)
         => MultiCombinations(values, values.Length);
 
