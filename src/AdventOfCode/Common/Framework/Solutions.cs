@@ -74,6 +74,33 @@ public partial class Solutions
         }
     }
 
+    public Task VerifyExamples(Day day)
+    {
+        var solvers = _serviceProvider.GetServices<ISolver>();
+        var solver = solvers.Single(x => x.Day == day);
+
+        Console.WriteLine($"Verifying examples {day.Year}-{day.Number:00}");
+
+        var examples = ExampleReader.ReadDay("../../..", day);
+        if (examples.Length == 0)
+        {
+            Console.WriteLine("No examples found");
+        }
+
+        foreach (var example in examples)
+        {
+            VerifyExample(solver, example);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Day LatestSolutionDay => _serviceProvider.GetServices<ISolver>()
+        .OrderByDescending(x => x.Day.Year)
+        .ThenByDescending(x => x.Day.Number)
+        .First()
+        .Day;
+
     private async Task DownloadInput(Day day)
     {
         var path = GetInputPath(day);
@@ -216,6 +243,31 @@ public partial class Solutions
         catch (NotImplementedException)
         {
             Console.WriteLine($"Part {part}: Not implemented");
+        }
+    }
+
+    private static void VerifyExample(ISolver solver, Example example)
+    {
+        try
+        {
+            var result = $"{example.Solve(solver)}";
+
+            if (result == example.Expected)
+            {
+                Console.WriteLine($"{example.Name}: Correct");
+            }
+            else
+            {
+                Console.WriteLine($"{example.Name}: Wrong (expected {example.Expected}, got {result})");
+            }
+        }
+        catch (NoPuzzleException)
+        {
+            // No puzzle (Part 2 of last day)
+        }
+        catch (NotImplementedException)
+        {
+            Console.WriteLine($"{example.Name}: Not implemented");
         }
     }
 

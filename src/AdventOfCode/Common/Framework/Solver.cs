@@ -17,14 +17,14 @@ public abstract class Solver<T> : ISolver
 {
     public Result SolvePart1(Input input)
     {
-        var transformed = ParseInput(input);
-        return SolvePart1Core(transformed);
+        var parsed = ParseInput(input);
+        return SolvePart1Core(parsed);
     }
 
     public Result SolvePart2(Input input)
     {
-        var transformed = ParseInput(input);
-        return SolvePart2Core(transformed);
+        var parsed = ParseInput(input);
+        return SolvePart2Core(parsed);
     }
 
     protected abstract T ParseInput(Input input);

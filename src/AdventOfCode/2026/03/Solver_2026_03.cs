@@ -22,11 +22,9 @@ public class Solver_2026_03 : Solver<Matrix2<bool>>
             var maxSize = Math.Min(input.Width - topLeft.X, input.Height - topLeft.Y) - 1;
             for (var size = 1; size <= maxSize; size++)
             {
-                var topRight = topLeft.Offset(size, 0);
-                var bottomLeft = topLeft.Offset(0, size);
-                var bottomRight = topLeft.Offset(size, size);
+                var square = new Rectangle2(topLeft, topLeft.Offset(size, size));
 
-                if (input[topRight] && input[bottomLeft] && input[bottomRight])
+                if (square.Corners.All(x => HasTree(input, x)))
                 {
                     result += 1;
                 }
@@ -46,33 +44,32 @@ public class Solver_2026_03 : Solver<Matrix2<bool>>
 
         foreach (var (corner1, corner2) in Combinatorics.Pairs(trees))
         {
-            var edgeX = corner2.X - corner1.X;
-            var edgeY = corner2.Y - corner1.Y;
+            var deltaX = corner2.X - corner1.X;
+            var deltaY = corner2.Y - corner1.Y;
 
-            if (HasRotatedSquare(input, corner1, corner2, -edgeY, edgeX))
-            {
-                result += 1;
-            }
-
-            if (HasRotatedSquare(input, corner1, corner2, edgeY, -edgeX))
+            if (HasRotatedSquare(input, corner1, corner2, -deltaY, deltaX))
             {
                 result += 1;
             }
         }
 
-        return result / 4;
+        return result / 2;
     }
 
-    private static bool HasRotatedSquare(Matrix2<bool> input, Position2 corner1, Position2 corner2, long sideX, long sideY)
+    private static bool HasRotatedSquare(Matrix2<bool> input, Position2 corner1, Position2 corner2, long deltaX, long deltaY)
     {
-        var corner3 = corner2.Offset(sideX, sideY);
-        var corner4 = corner1.Offset(sideX, sideY);
+        var corner3 = corner2.Offset(deltaX, deltaY);
+        var corner4 = corner1.Offset(deltaX, deltaY);
 
         var result =
-            input.Contains(corner3) &&
-            input[corner3] &&
-            input.Contains(corner4) &&
-            input[corner4];
+            HasTree(input, corner3) &&
+            HasTree(input, corner4);
+        return result;
+    }
+
+    private static bool HasTree(Matrix2<bool> input, Position2 position)
+    {
+        var result = input.Contains(position) && input[position];
         return result;
     }
 }
