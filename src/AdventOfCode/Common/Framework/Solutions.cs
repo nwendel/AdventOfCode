@@ -74,10 +74,12 @@ public partial class Solutions
         }
     }
 
-    public Task VerifyExamples(Day day)
+    public async Task VerifyExamples(Day day)
     {
         var solvers = _serviceProvider.GetServices<ISolver>();
         var solver = solvers.Single(x => x.Day == day);
+
+        await DownloadDescription(day);
 
         Console.WriteLine($"Verifying examples {day.Year}-{day.Number:00}");
 
@@ -91,8 +93,6 @@ public partial class Solutions
         {
             VerifyExample(solver, example);
         }
-
-        return Task.CompletedTask;
     }
 
     public Day LatestSolutionDay => _serviceProvider.GetServices<ISolver>()
