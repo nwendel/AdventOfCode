@@ -401,5 +401,4 @@ FodyWeavers.xsd
 **/*_Description.md
 **/*_Description.html
 **/*_Input.txt
-# Example inputs are committed, unlike the real puzzle inputs
-!**/Examples/*_Input.txt
+**/Examples/
